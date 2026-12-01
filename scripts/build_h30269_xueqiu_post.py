@@ -40,10 +40,6 @@ def session_text(label: str) -> str:
     return "当日收盘"
 
 
-def pct(value: float) -> str:
-    return f"{value * 100:.2f}%"
-
-
 def score_zone(score: float) -> str:
     if score <= 3:
         return "高胜率买入观察区"
@@ -52,16 +48,6 @@ def score_zone(score: float) -> str:
     if score <= 4.0:
         return "偏低估保护区"
     return "中性区"
-
-
-def action_text(signal: dict) -> str:
-    target = float(signal.get("target_position", 0))
-    applied = float(signal.get("applied_position", target))
-    if abs(target - applied) < 0.005:
-        return f"维持 {pct(target)} 仓位"
-    if target > applied:
-        return f"加仓到 {pct(target)}"
-    return f"降仓到 {pct(target)}"
 
 
 def main() -> int:
@@ -74,7 +60,6 @@ def main() -> int:
     score_value = float(signal.get("score", score.get("score")))
     text = (
         f"{PREFIX} 截至{cn_date(trade_date)}{session_text(args.session_label)}，"
-        f"当前提示：{action_text(signal)}，"
         f"评分状态：{score_value:.2f} / 10，属于{score_zone(score_value)}。"
     )
 

@@ -444,6 +444,8 @@ scripts/install_kcb50_cron.sh
 
 ## 11. 雪球发帖
 
+2026-12-01 用户要求：后续雪球文案去掉“当前提示”整段仓位动作，只保留标的、收盘时间、评分及评分区间。修改入口为 `scripts/build_h30269_xueqiu_post.py`。
+
 发帖脚本：
 
 ```bash
